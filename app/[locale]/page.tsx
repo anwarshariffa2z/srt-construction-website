@@ -1,134 +1,64 @@
-import { TimeLapseScrubber } from "@/components/TimeLapseScrubber";
-import { Reveal } from "@/components/Reveal";
-import { CraftPillars } from "@/components/CraftPillars";
-import { StatCountUp } from "@/components/StatCountUp";
-import { MagneticButton } from "@/components/MagneticButton";
-import { Testimonials } from "@/components/Testimonials";
+import Image from "next/image";
 import Link from "next/link";
+import { CallToAction, ProjectCard } from "@/components/ui";
+import { asLocale, company } from "@/content/company";
+import { pageMeta } from "@/content/meta";
+import { projects } from "@/content/projects";
 import { getDictionary } from "@/i18n/dictionaries";
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const dict = getDictionary(locale);
+type Props = { params: Promise<{ locale: string }> };
+export const generateMetadata = async ({ params }: Props) => pageMeta(asLocale((await params).locale), "");
 
+export default async function Home({ params }: Props) {
+  const locale = asLocale((await params).locale);
+  const t = getDictionary(locale);
+  const wa = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(t.contact.greeting)}`;
   return (
-    <main className="bg-[var(--color-background)]">
-      {/* Hero Time-Lapse Scrub */}
-      <div id="hero">
-        <TimeLapseScrubber />
-      </div>
-
-      {/* Stats Section */}
-      <section className="bg-[var(--color-stone-dark)] text-white py-[12vh]">
-        <div className="max-w-[1000px] mx-auto px-[6vw] grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-6">
-          <StatCountUp value={15} suffix="+" label={dict.home.stats.years} />
-          <StatCountUp value={1.2} suffix="M+" label={dict.home.stats.sqft} />
-          <StatCountUp value={40} suffix="+" label={dict.home.stats.awards} />
-          <StatCountUp value={100} suffix="+" label={dict.home.stats.projects} />
+    <>
+      <section className="relative min-h-[88svh] flex items-end bg-stone-dark text-white">
+        <Image src="/images/intelizign-reception.webp" alt={`Intelizign: ${projects[0].work[locale]}`} fill priority sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-stone-dark via-stone-dark/70 to-stone-dark/20" />
+        <div className="wrap relative pt-40 pb-16 md:pb-24">
+          <p className="text-white/90">{t.hero.eyebrow}</p>
+          <h1 className="h1 mt-4 max-w-[16ch]">{t.hero.headline}</h1>
+          <p className="mt-6 text-lg md:text-xl max-w-[44ch] text-white/90">{t.hero.text}</p>
+          <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3 items-center">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !bg-white !text-foreground hover:!bg-stone">{t.hero.call}</a>
+            <Link href={`/${locale}/portfolio`} className="py-3 underline underline-offset-8">{t.hero.see}</Link>
+          </div>
         </div>
       </section>
 
-      {/* Story Section */}
-      <section id="story" className="max-w-[1200px] mx-auto px-[6vw] pt-[18vh] pb-[16vh]">
-        <Reveal>
-          <h2 className="font-serif font-light text-[clamp(2.5rem,5vw,4.5rem)] text-[var(--color-foreground)] leading-[1.1] mb-12">
-            {dict.home.story.headline} <br/>
-            <span className="text-[var(--color-foreground-soft)]">{dict.home.story.subheadline}</span>
-          </h2>
-          <p className="text-[1.1rem] md:text-[1.3rem] text-[var(--color-foreground-soft)] max-w-[55ch] leading-relaxed mb-8">
-            {dict.home.story.desc}
-          </p>
-        </Reveal>
+      <section className="wrap py-20 md:py-28 grid md:grid-cols-2 gap-8 md:gap-16">
+        <h2 className="h2">{t.home.aboutTitle}</h2>
+        <p className="text-lg text-foreground-soft md:pt-2">{t.home.aboutText}</p>
       </section>
 
-      {/* The 4 Pillars Sticky Scroll */}
-      <CraftPillars dict={dict.home.expertise} />
-
-      {/* Services Overview */}
-      <section className="bg-[var(--color-background)] py-[15vh] px-[6vw]">
-        <div className="max-w-[1200px] mx-auto text-center">
-          <Reveal>
-            <div className="text-[0.66rem] tracking-[0.34em] uppercase text-[var(--color-bronze)] mb-6">{dict.home.expertise.eyebrow}</div>
-            <h2 className="font-serif font-light text-[clamp(2.5rem,5vw,4.5rem)] text-[var(--color-foreground)] mb-12">
-              {dict.home.expertise.headline}
-            </h2>
-            <div className="grid md:grid-cols-4 gap-8 text-left border-t border-[var(--color-stone)] pt-12">
-              <div>
-                <h3 className="font-serif text-2xl text-[var(--color-foreground)] mb-4">{dict.home.expertise.arch}</h3>
-                <p className="text-[var(--color-foreground-soft)] text-sm leading-relaxed mb-6">{dict.home.expertise.archDesc}</p>
-              </div>
-              <div>
-                <h3 className="font-serif text-2xl text-[var(--color-foreground)] mb-4">{dict.home.expertise.const}</h3>
-                <p className="text-[var(--color-foreground-soft)] text-sm leading-relaxed mb-6">{dict.home.expertise.constDesc}</p>
-              </div>
-              <div>
-                <h3 className="font-serif text-2xl text-[var(--color-foreground)] mb-4">{dict.home.expertise.int}</h3>
-                <p className="text-[var(--color-foreground-soft)] text-sm leading-relaxed mb-6">{dict.home.expertise.intDesc}</p>
-              </div>
-              <div>
-                <h3 className="font-serif text-2xl text-[var(--color-foreground)] mb-4">{dict.home.expertise.cont}</h3>
-                <p className="text-[var(--color-foreground-soft)] text-sm leading-relaxed mb-6">{dict.home.expertise.contDesc}</p>
-              </div>
-            </div>
-          </Reveal>
+      <section className="wrap pb-20 md:pb-28">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <h2 className="h2">{t.home.projectsTitle}</h2>
+          <Link href={`/${locale}/portfolio`} className="py-2 underline underline-offset-8 text-bronze-deep">{t.home.allProjects}</Link>
+        </div>
+        <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          {[projects[0], projects[1], projects[3]].map((p) => <ProjectCard key={p.slug} p={p.slug === "intelizign" ? { ...p, images: ["intelizign-boardroom"] } : p} t={t} locale={locale} />)}
         </div>
       </section>
 
-      {/* Materials & Trust Teaser */}
-      <section className="bg-[var(--color-stone-dark)] text-white py-[15vh] px-[6vw]">
-        <div className="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <Reveal>
-            <div className="text-[0.66rem] tracking-[0.34em] uppercase text-[#c9a468] mb-6">{dict.home.materials.eyebrow}</div>
-            <h2 className="font-serif font-light text-[clamp(2.5rem,4vw,4rem)] mb-8">
-              {dict.home.materials.headline}
-            </h2>
-            <p className="text-white/70 leading-relaxed mb-8">
-              {dict.home.materials.desc}
-            </p>
-            <div className="flex gap-4">
-              <span className="text-sm font-semibold tracking-wide text-white/90 bg-[#c9a468]/20 px-4 py-2 rounded-full">Ramco</span>
-              <span className="text-sm font-semibold tracking-wide text-white/90 bg-[#c9a468]/20 px-4 py-2 rounded-full">Tata Tiscon</span>
-              <span className="text-sm font-semibold tracking-wide text-white/90 bg-[#c9a468]/20 px-4 py-2 rounded-full">Ashirvad</span>
-              <span className="text-sm font-semibold tracking-wide text-white/90 bg-[#c9a468]/20 px-4 py-2 rounded-full">Legrand</span>
-            </div>
-          </Reveal>
-          
-          <Reveal delay={0.2}>
-            <div className="border-l border-white/20 pl-8 md:pl-16 flex flex-col gap-8">
-              <div>
-                <h3 className="font-serif text-2xl mb-2">{dict.home.materials.noSub}</h3>
-                <p className="text-sm text-white/60">{dict.home.materials.noSubDesc}</p>
-              </div>
-              <div>
-                <h3 className="font-serif text-2xl mb-2">{dict.home.materials.oneTeam}</h3>
-                <p className="text-sm text-white/60">{dict.home.materials.oneTeamDesc}</p>
-              </div>
-            </div>
-          </Reveal>
+      <section className="bg-stone-dark text-white">
+        <div className="wrap py-20 md:py-28 grid md:grid-cols-[1fr_2fr] gap-10 md:gap-16">
+          <h2 className="h2">{t.home.servicesTitle}</h2>
+          <ul>
+            {t.services.items.map((s) => (
+              <li key={s.title} className="border-t border-white/25 py-6 md:grid grid-cols-2 gap-8">
+                <h3 className="font-serif text-2xl">{s.title}</h3>
+                <p className="mt-2 md:mt-1 text-white/85">{s.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <Testimonials dict={dict.home.testimonials} />
-
-      {/* Footer / Consultation CTA */}
-      <footer id="contact" className="bg-[var(--color-stone)] py-[16vh] px-[6vw]">
-        <div className="max-w-[1200px] mx-auto text-center flex flex-col items-center">
-          <Reveal>
-            <h2 className="font-serif font-light text-[clamp(2.4rem,5.6vw,5rem)] text-[var(--color-foreground)]">
-              {dict.home.contact.headline}
-            </h2>
-            <p className="mt-6 mb-12 text-[var(--color-foreground-soft)] max-w-[40ch] mx-auto">
-              {dict.home.contact.desc}
-            </p>
-            <Link href={`/${locale}/contact`} className="inline-block">
-              <MagneticButton>
-                {dict.home.contact.cta}
-              </MagneticButton>
-            </Link>
-          </Reveal>
-        </div>
-      </footer>
-    </main>
+      <CallToAction t={t} locale={locale} />
+    </>
   );
 }

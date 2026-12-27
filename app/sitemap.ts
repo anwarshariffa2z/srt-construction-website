@@ -1,49 +1,10 @@
-export const dynamic = 'force-static'
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { LOCALES, SITE_URL } from "@/content/company";
+import { projects } from "@/content/projects";
+
+export const dynamic = "force-static";
+const PATHS = ["", "/about", "/services", "/portfolio", ...projects.map((p) => `/portfolio/${p.slug}`), "/faq", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://srtconstructions.in',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 1,
-    },
-    {
-      url: 'https://srtconstructions.in/en/about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://srtconstructions.in/en/services',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://srtconstructions.in/en/portfolio',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://srtconstructions.in/en/materials',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://srtconstructions.in/en/blog',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://srtconstructions.in/en/contact',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.9,
-    },
-  ]
+  return LOCALES.flatMap((l) => PATHS.map((p) => ({ url: `${SITE_URL}/${l}${p}` })));
 }

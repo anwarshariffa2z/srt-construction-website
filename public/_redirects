@@ -1,0 +1,9 @@
+/ /en 302
+/en/blog/* /en 301
+/ta/blog/* /ta 301
+/en/blog /en 301
+/ta/blog /ta 301
+/en/materials /en/services 301
+/ta/materials /ta/services 301
+/en/luxury-home-construction-chennai /en/services 301
+/ta/luxury-home-construction-chennai /ta/services 301
