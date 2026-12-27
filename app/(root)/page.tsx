@@ -1,12 +1,14 @@
-import React from 'react';
+import type { Metadata } from "next";
+import Link from "next/link";
 
-// Static redirect for the root path since output: 'export' does not support server redirects
+export const metadata: Metadata = { title: "SRT Constructions", robots: { index: false } };
+
+// Fallback only: public/_redirects sends "/" to "/en" before this page is served.
 export default function RootPage() {
   return (
     <>
       <meta httpEquiv="refresh" content="0; url=/en" />
-      <title>Redirecting...</title>
-      <p>Redirecting to English...</p>
+      <Link href="/en">SRT Constructions</Link>
     </>
   );
 }
