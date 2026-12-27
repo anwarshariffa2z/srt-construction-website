@@ -15,8 +15,8 @@ export default async function Faq({ params }: Props) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageTop title={t.faq.title} lead={t.faq.lead} />
-      <dl className="wrap pb-20 md:pb-28">
+      <PageTop title={t.heads.faq} lead={t.faq.lead} />
+      <dl className="wrap py-20 md:py-28">
         {t.faq.items.map((i) => (
           <div key={i.q} className="border-t border-stone py-8 md:grid grid-cols-2 gap-12"><dt className="font-serif text-2xl">{i.q}</dt><dd className="mt-3 md:mt-0 text-foreground-soft">{i.a}</dd></div>
         ))}

@@ -27,8 +27,8 @@ export default async function ProjectPage({ params }: Props) {
   const single = p.images.length === 1;
   return (
     <>
-      <PageTop title={p.name} lead={p.summary[locale]} />
-      <section className="wrap pb-20 md:pb-28">
+      <PageTop title={[p.name]} lead={p.summary[locale]} />
+      <section className="wrap py-20 md:py-28">
         <dl className="grid sm:grid-cols-3 gap-6 border-y border-stone py-6 mb-12">
           {facts.map(([k, v]) => <div key={k}><dt className="text-sm text-foreground-soft">{k}</dt><dd className="mt-1 text-lg">{v}</dd></div>)}
         </dl>
@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
         <div className="mt-14 flex flex-wrap items-center gap-8">
           <Link href={`/${locale}/contact`} className="btn">{t.portfolio.ask}</Link>
-          <Link href={`/${locale}/portfolio`} className="py-3 underline underline-offset-8 text-bronze-deep">{t.portfolio.back}</Link>
+          <Link href={`/${locale}/portfolio`} className="py-3 underline underline-offset-8 text-blue">{t.portfolio.back}</Link>
         </div>
       </section>
     </>

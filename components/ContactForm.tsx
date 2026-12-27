@@ -9,7 +9,7 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
   const [f, setF] = useState({ name: "", type: t.types[0], place: "", message: "" });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const text = [t.greeting, "", `${t.name}: ${f.name}`, `${t.type}: ${f.type}`, `${t.place}: ${f.place}`, "", f.message].join("\n");
-  const field = "mt-2 w-full bg-white border border-foreground/30 px-4 py-3 text-base focus:outline-2 focus:outline-bronze";
+  const field = "mt-2 w-full bg-white border border-foreground/30 px-4 py-3 text-base focus:outline-2 focus:outline-blue";
 
   return (
     <form
@@ -28,7 +28,7 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
       <label>{t.message}<textarea required rows={4} className={field} value={f.message} onChange={set("message")} /></label>
       <div className="flex flex-wrap items-center gap-6">
         <button type="submit" className="btn">{t.send}</button>
-        <button type="submit" value="mail" className="py-3 underline underline-offset-4 text-bronze-deep">{t.sendEmail}</button>
+        <button type="submit" value="mail" className="py-3 underline underline-offset-4 text-blue">{t.sendEmail}</button>
       </div>
     </form>
   );

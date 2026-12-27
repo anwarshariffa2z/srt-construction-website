@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter, Noto_Sans_Tamil } from "next/font/google";
+import { Cormorant_Garamond, Noto_Sans_Tamil, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { asLocale, company, LOCALES, SITE_URL } from "@/content/company";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600"], display: "swap" });
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], display: "swap" });
+const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], weight: ["400", "500", "600"], display: "swap", preload: false });
 
 export const dynamicParams = false;
@@ -40,7 +40,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const locale = asLocale((await params).locale);
   const t = getDictionary(locale);
   return (
-    <html lang={locale} className={`${inter.variable} ${cormorant.variable} ${tamil.variable} antialiased`}>
+    <html lang={locale} className={`${grotesk.variable} ${cormorant.variable} ${tamil.variable} antialiased`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Header nav={t.nav} locale={locale} />

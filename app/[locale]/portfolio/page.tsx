@@ -16,8 +16,8 @@ export default async function Portfolio({ params }: Props) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageTop title={t.portfolio.title} lead={t.portfolio.lead} />
-      <section className="wrap pb-20 md:pb-28 grid md:grid-cols-2 gap-x-10 gap-y-14">
+      <PageTop title={t.heads.portfolio} image="intelizign-open-office" lead={t.portfolio.lead} />
+      <section className="wrap py-20 md:py-28 grid md:grid-cols-2 gap-x-10 gap-y-14">
         {projects.map((p) => <ProjectCard key={p.slug} p={p} t={t} locale={locale} />)}
       </section>
       <section className="wrap pb-20 md:pb-28">

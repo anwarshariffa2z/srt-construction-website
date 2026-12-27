@@ -1,31 +1,47 @@
 @import "tailwindcss";
 
+/* Cream pages use the serif; black sections use bold sans capitals with the logo's blue. */
 @theme inline {
   --color-background: #f6f2ea;
-  --color-foreground: #26201a;
-  --color-foreground-soft: #5d5344;
-  --color-stone: #e5ddcd;
-  --color-stone-dark: #2a251d;
-  --color-bronze: #8a6a3f;
-  --color-bronze-deep: #6b4f2c;
-  --font-sans: var(--font-inter), var(--font-tamil), system-ui, sans-serif;
+  --color-foreground: #17171a;
+  --color-foreground-soft: #55524b;
+  --color-stone: #ddd6c8;
+  --color-ink: #050608;
+  --color-line: #2a2f38;
+  --color-blue: #245689;
+  --color-sky: #a3cef8;
+  --font-sans: var(--font-grotesk), var(--font-tamil), system-ui, sans-serif;
   --font-serif: var(--font-cormorant), var(--font-tamil), Georgia, serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { background: var(--color-background); color: var(--color-foreground); line-height: 1.65; }
-  ::selection { background: var(--color-bronze); color: #fff; }
-  :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 3px; }
+  html { scroll-behavior: smooth; background: var(--color-ink); }
+  body { background: var(--color-background); color: var(--color-foreground); line-height: 1.6; }
+  ::selection { background: var(--color-blue); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; box-shadow: 0 0 0 2px var(--color-blue); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
-  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
-  .h1 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.08; text-wrap: balance; }
-  .h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
-  .btn { display: inline-block; background: var(--color-bronze-deep); color: #fff; padding: 0.95rem 1.9rem; font-weight: 500; transition: background 0.2s; }
-  .btn:hover { background: var(--color-foreground); }
-  :lang(ta) .h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.3; }
-  :lang(ta) .h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.35; }
+  .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+  .bold { font-weight: 700; font-size: clamp(2.6rem, 7vw, 5.75rem); line-height: 0.98; letter-spacing: -0.03em; text-transform: uppercase; }
+  .bold-2 { font-weight: 700; font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.025em; text-transform: uppercase; }
+  .film-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.05rem, 8.2vw, 7rem); line-height: 1.08; letter-spacing: 0.16em; margin-right: -0.16em; text-transform: uppercase; }
+  .h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.1; text-wrap: balance; }
+  .btn { display: inline-block; border-radius: 999px; background: var(--color-blue); color: #fff; padding: 0.95rem 2rem; font-weight: 700; transition: background 0.2s, color 0.2s; }
+  .btn:hover { background: var(--color-ink); }
+  .btn-sky { background: var(--color-sky); color: var(--color-ink); }
+  .btn-sky:hover { background: #fff; color: var(--color-ink); }
+  :lang(ta) .bold { font-size: clamp(2rem, 5vw, 3.9rem); line-height: 1.25; letter-spacing: 0; }
+  :lang(ta) .bold-2 { font-size: clamp(1.75rem, 3.6vw, 2.8rem); line-height: 1.3; letter-spacing: 0; }
+  :lang(ta) .h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.35; }
+
+  /* Pictures ease in as they enter; browsers without scroll timelines simply show them. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    }
+  }
 }
+
+@keyframes rise { from { opacity: 0.25; transform: translateY(36px); } }

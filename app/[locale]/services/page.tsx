@@ -15,8 +15,8 @@ export default async function Services({ params }: Props) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageTop title={t.services.title} lead={t.services.lead} />
-      <section className="wrap pb-20 md:pb-28 grid gap-16 md:gap-24">
+      <PageTop title={t.heads.services} image="blueprint" lead={t.services.lead} />
+      <section className="wrap py-20 md:py-28 grid gap-16 md:gap-24">
         {t.services.items.map((s, i) => (
           <div key={s.title} className="grid md:grid-cols-2 gap-6 md:gap-16 items-center">
             <Picture name={s.image} alt={s.title} tag={s.image === "drawing-joinery" ? undefined : t.portfolio[s.design ? "design" : "photo"]} priority={i === 0} fit={s.image === "drawing-joinery" ? "object-contain bg-white p-6" : "object-cover"} className={`aspect-[3/2] ${i % 2 ? "md:order-2" : ""}`} />

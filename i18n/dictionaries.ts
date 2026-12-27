@@ -6,19 +6,19 @@ const en = {
     title: "SRT Constructions | Builders and Interiors in Chennai",
     description: "Homes, offices, shops and interiors in Chennai. SRT Constructions plans, builds and finishes your project. Call or WhatsApp +91 80568 80272.",
   },
-  hero: { eyebrow: "Construction and interiors, Chennai", headline: "Where strength meets reliability.", text: "We build homes and commercial spaces, and we finish them inside.", call: "WhatsApp us", see: "See our projects" },
+  hero: { eyebrow: "Construction and interiors, Chennai", headline: "Where strength meets reliability.", text: "We build homes and commercial spaces, and we finish them inside.", call: "WhatsApp us", see: "See our projects", steps: ["Land", "Foundation", "Structure", "Finished home"], note: "Illustration" },
+  heads: { about: ["About", "SRT."], services: ["Our", "services."], portfolio: ["Our", "projects."], faq: ["Common", "questions."], contact: ["Talk", "to us."], bridge: ["From blueprint", "to reality."], cta: ["Ready to", "break ground?"] },
   home: {
+    bridgeText: "We prepare floor plans, elevations, joinery drawings and 3D views, so you can see the result before work starts. Then we manage the work on site.",
     aboutTitle: "One company for the building and the interior",
     aboutText: "SRT Constructions works on residential and commercial projects, interior decoration and project management. You deal with one company from the drawings to the finished room.",
     servicesTitle: "What we do",
     projectsTitle: "Recent projects",
     allProjects: "All projects",
-    ctaTitle: "Planning to build or renovate?",
     ctaText: "Tell us the place, the size and what you need. We will talk it through with you.",
     ctaButton: "Contact us",
   },
   about: {
-    title: "About SRT Constructions",
     lead: "We are a construction company in Chennai. We work on homes, offices, shops and their interiors, led by our Managing Director, D Thasin Basha.",
     visionTitle: "Our vision",
     vision: "To build enduring structures and create inspiring spaces that enhance the lives of our clients and the communities we serve.",
@@ -54,37 +54,37 @@ const en = {
     ],
   },
   contact: {
-    title: "Contact us", lead: "Call, WhatsApp or email. You can also fill this in: it opens WhatsApp with your message ready to send.",
+    lead: "Call, WhatsApp or email. You can also fill this in: it opens WhatsApp with your message ready to send.",
     phone: "Phone and WhatsApp", email: "Email", address: "Office",
     addressText: "No. 119/A, Karunanidhi Beach Road,\nPalkalai Nagar, Palavakkam,\nChennai 600041", map: "Open in Google Maps",
     name: "Your name", type: "Type of project", types: ["New house", "Renovation", "Office or shop", "Interiors only", "Something else"], place: "Place", message: "What do you need?", send: "Open WhatsApp", sendEmail: "Send as email instead",
     greeting: "Hello SRT Constructions, I would like to discuss a project.",
   },
-  footer: { text: "Construction and interiors in Chennai.", rights: "All rights reserved." },
+  footer: { text: "Construction and interiors in Chennai.", note: "The opening film and the building-site pictures are illustrations. Project pictures say what they are.", rights: "All rights reserved." },
   notFound: "This page does not exist.",
 };
 
 export type Dictionary = typeof en;
 
 const ta: Dictionary = {
-  nav: { about: "எங்களைப் பற்றி", services: "சேவைகள்", portfolio: "திட்டங்கள்", faq: "கேள்விகள்", contact: "தொடர்பு", menu: "பட்டியல்", other: "English" },
+  nav: { about: "எங்களைப் பற்றி", services: "சேவைகள்", portfolio: "திட்டங்கள்", faq: "கேள்விகள்", contact: "தொடர்பு", menu: "மெனு", other: "English" },
   meta: {
     title: "SRT Constructions | சென்னையில் கட்டுமானம் மற்றும் உள் அலங்காரம்",
     description: "சென்னையில் வீடுகள், அலுவலகங்கள், கடைகள் மற்றும் உள் அலங்காரம். அழைக்கவும் அல்லது WhatsApp செய்யவும்: +91 80568 80272.",
   },
-  hero: { eyebrow: "கட்டுமானம் மற்றும் உள் அலங்காரம், சென்னை", headline: "வலிமையும் நம்பகத்தன்மையும் சந்திக்கும் இடம்.", text: "வீடுகளையும் வணிக இடங்களையும் கட்டுகிறோம்; உள் அலங்காரத்தையும் செய்து முடிக்கிறோம்.", call: "WhatsApp செய்யுங்கள்", see: "எங்கள் திட்டங்கள்" },
+  hero: { eyebrow: "கட்டுமானம் மற்றும் உள் அலங்காரம், சென்னை", headline: "வலிமையும் நம்பகத்தன்மையும் சந்திக்கும் இடம்.", text: "வீடுகளையும் வணிக இடங்களையும் கட்டுகிறோம்; உள் அலங்காரத்தையும் செய்து முடிக்கிறோம்.", call: "WhatsApp செய்யுங்கள்", see: "எங்கள் திட்டங்கள்", steps: ["நிலம்", "அடித்தளம்", "கட்டமைப்பு", "முடிந்த வீடு"], note: "விளக்கப்படம்" },
+  heads: { about: ["SRT", "பற்றி."], services: ["எங்கள்", "சேவைகள்."], portfolio: ["எங்கள்", "திட்டங்கள்."], faq: ["பொதுவான", "கேள்விகள்."], contact: ["எங்களுடன்", "பேசுங்கள்."], bridge: ["வரைபடம் முதல்", "கட்டடம் வரை."], cta: ["கட்டத்", "தயாரா?"] },
   home: {
+    bridgeText: "தள வரைபடம், முகப்பு, மர வேலை வரைபடம், 3D காட்சி ஆகியவற்றைத் தயாரிக்கிறோம்; வேலை தொடங்கும் முன்பே முடிவைப் பார்க்கலாம். பின்னர் தளத்தில் வேலையை மேலாண்மை செய்கிறோம்.",
     aboutTitle: "கட்டடத்துக்கும் உள் அலங்காரத்துக்கும் ஒரே நிறுவனம்",
     aboutText: "SRT Constructions குடியிருப்பு மற்றும் வணிகக் கட்டுமானம், உள் அலங்காரம், திட்ட மேலாண்மை ஆகியவற்றைச் செய்கிறது. வரைபடம் முதல் முடிக்கப்பட்ட அறை வரை ஒரே நிறுவனத்துடன் பேசினால் போதும்.",
     servicesTitle: "எங்கள் பணிகள்",
     projectsTitle: "சமீபத்திய திட்டங்கள்",
     allProjects: "அனைத்துத் திட்டங்கள்",
-    ctaTitle: "கட்டவோ புதுப்பிக்கவோ திட்டமிடுகிறீர்களா?",
     ctaText: "இடம், அளவு, தேவை ஆகியவற்றைச் சொல்லுங்கள். உங்களுடன் பேசித் திட்டமிடுவோம்.",
     ctaButton: "தொடர்பு கொள்ளுங்கள்",
   },
   about: {
-    title: "SRT Constructions பற்றி",
     lead: "நாங்கள் சென்னையில் உள்ள கட்டுமான நிறுவனம். வீடுகள், அலுவலகங்கள், கடைகள் மற்றும் அவற்றின் உள் அலங்காரத்தைச் செய்கிறோம். நிர்வாக இயக்குநர்: D Thasin Basha.",
     visionTitle: "எங்கள் நோக்கு",
     vision: "நீடித்து நிற்கும் கட்டடங்களையும், வாடிக்கையாளர்கள் மற்றும் சமூகத்தின் வாழ்க்கையை மேம்படுத்தும் இடங்களையும் உருவாக்குவது.",
@@ -120,13 +120,13 @@ const ta: Dictionary = {
     ],
   },
   contact: {
-    title: "தொடர்பு கொள்ளுங்கள்", lead: "அழைக்கவும், WhatsApp அல்லது மின்னஞ்சல் அனுப்பவும். இதை நிரப்பினால் உங்கள் செய்தியுடன் WhatsApp திறக்கும்.",
+    lead: "அழைக்கவும், WhatsApp அல்லது மின்னஞ்சல் அனுப்பவும். இதை நிரப்பினால் உங்கள் செய்தியுடன் WhatsApp திறக்கும்.",
     phone: "தொலைபேசி மற்றும் WhatsApp", email: "மின்னஞ்சல்", address: "அலுவலகம்",
     addressText: "எண் 119/A, கருணாநிதி கடற்கரைச் சாலை,\nபல்கலை நகர், பாலவாக்கம்,\nசென்னை 600041", map: "Google Maps-இல் திறக்க",
     name: "உங்கள் பெயர்", type: "திட்ட வகை", types: ["புதிய வீடு", "புதுப்பிப்பு", "அலுவலகம் அல்லது கடை", "உள் அலங்காரம் மட்டும்", "வேறு"], place: "இடம்", message: "உங்கள் தேவை என்ன?", send: "WhatsApp திறக்க", sendEmail: "மின்னஞ்சலாக அனுப்ப",
     greeting: "வணக்கம் SRT Constructions, ஒரு திட்டம் பற்றிப் பேச விரும்புகிறேன்.",
   },
-  footer: { text: "சென்னையில் கட்டுமானம் மற்றும் உள் அலங்காரம்.", rights: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." },
+  footer: { text: "சென்னையில் கட்டுமானம் மற்றும் உள் அலங்காரம்.", note: "தொடக்கக் காட்சியும் கட்டுமானத் தளப் படங்களும் விளக்கப்படங்கள். திட்டப் படங்களில் அவை என்ன என்று குறிப்பிட்டுள்ளோம்.", rights: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." },
   notFound: "இந்தப் பக்கம் இல்லை.",
 };
 
